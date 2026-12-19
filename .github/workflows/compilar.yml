@@ -1,0 +1,20 @@
+name: compilar
+on: [push, workflow_dispatch]
+jobs:
+  compilar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: descomprimir si hace falta
+        run: if [ ! -f gradlew ]; then unzip -o *.zip -d .; fi
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: chmod +x ./gradlew && ./gradlew build --stacktrace
+      - name: quitar el de codigo fuente
+        run: rm -f build/libs/*-sources.jar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mochila-jar
+          path: build/libs/
