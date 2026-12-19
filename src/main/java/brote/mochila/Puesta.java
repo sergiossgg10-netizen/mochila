@@ -62,8 +62,11 @@ public final class Puesta {
             return;
         }
         c.cocinar(mundo);
-        if (jugador.onGround() && !jugador.isInLava()) {
-            c.ultimoSuelo = jugador.blockPosition();
+        BlockPos aqui = jugador.blockPosition();
+        // se mira también el bloque de debajo: justo después de un teletransporte el juego aún cree que pisas suelo
+        if (jugador.onGround() && !jugador.isInLava() && aqui.getY() >= mundo.getMinY()
+                && !(mundo.getBlockState(aqui).isAir() && mundo.getBlockState(aqui.below()).isAir())) {
+            c.ultimoSuelo = aqui;
             c.ultimoMundo = mundo.dimension();
         }
     }
@@ -119,6 +122,10 @@ public final class Puesta {
     private static BlockPos buscar(ServerLevel mundo, BlockPos centro, boolean firme) {
         int abajo = mundo.getMinY();
         int arriba = abajo + mundo.getHeight() - 1;
+        // si el centro está fuera del mundo (en el vacío), se busca desde el borde
+        if (centro.getY() < abajo || centro.getY() > arriba) {
+            centro = new BlockPos(centro.getX(), centro.getY() < abajo ? abajo : arriba, centro.getZ());
+        }
         BlockPos mejor = null;
         double distancia = Double.MAX_VALUE;
         for (int dx = -RADIO; dx <= RADIO; dx++) {

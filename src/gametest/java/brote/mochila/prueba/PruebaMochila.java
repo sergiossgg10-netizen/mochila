@@ -192,11 +192,12 @@ public class PruebaMochila implements FabricClientGameTest {
                 context.waitForScreen(MochilaScreen.class);
                 context.takeScreenshot("07_interfaz_bloque");
                 cerrar();
+                cmd("gamemode creative @a");
                 cmd("setblock " + (bloque.getX() + 1) + " " + (bloque.getY() + 1) + " " + bloque.getZ() + " minecraft:air");
                 sv(p -> { p.level().explode(null, bloque.getX() + 0.5, bloque.getY() + 1.5, bloque.getZ() + 0.5, 4F, net.minecraft.world.level.Level.ExplosionInteraction.TNT); return 0; });
                 context.waitTicks(5);
                 comprobar("una explosión no la rompe", sv(p -> p.level().getBlockState(bloque).is(Mochila.BLOQUE)));
-                cmd("effect give @a minecraft:instant_health 1 10");
+                cmd("gamemode survival @a");
                 boolean roto = sv(p -> p.gameMode.destroyBlock(bloque));
                 context.waitTicks(2);
                 comprobar("al picarla suelta la mochila con todo, invulnerable", roto && sv(p -> {
@@ -224,7 +225,7 @@ public class PruebaMochila implements FabricClientGameTest {
             BlockPos muerta = buscarBloque(l, 9);
             comprobar("al morir en lava queda un bloque en sitio seco con todo dentro", muerta != null && sv(p ->
                     p.level().getFluidState(muerta).isEmpty() && p.level().getBlockEntity(muerta) instanceof MochilaBlockEntity b && b.contenido().getItem(5).getCount() == 7));
-            context.takeScreenshot("08_muerte");
+
             context.waitForScreen(DeathScreen.class);
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
@@ -239,6 +240,16 @@ public class PruebaMochila implements FabricClientGameTest {
             cmd("kill @p");
             context.waitTicks(10);
             comprobar("al morir en el vacío queda junto al último suelo", buscarBloque(suelo, 7) != null);
+            context.waitForScreen(DeathScreen.class);
+            context.waitTicks(30);
+            context.clickScreenButton("deathScreen.respawn");
+            context.waitTicks(40);
+
+            // peor caso: sin haber pisado nunca suelo
+            sv(p -> { Puesta.quitar(p); Puesta.poner(p, new ItemStack(Mochila.OBJETO)); Puesta.de(p).ultimoSuelo = null; p.teleportTo(300.5, -150, 0.5); Puesta.de(p).ultimoSuelo = null; Puesta.alMorir(p); return 0; });
+            context.waitTicks(5);
+            comprobar("en el vacío sin suelo previo tampoco se pierde", buscarBloque(new BlockPos(300, -62, 0), 8) != null);
+            cmd("kill @p");
             context.waitForScreen(DeathScreen.class);
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
