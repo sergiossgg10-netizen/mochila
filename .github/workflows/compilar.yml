@@ -1,20 +1,30 @@
-name: compilar
+name: probar
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
-  compilar:
+  probar:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
-      - name: descomprimir si hace falta
-        run: if [ ! -f gradlew ]; then unzip -o *.zip -d .; fi
       - uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - run: chmod +x ./gradlew && ./gradlew build --stacktrace
-      - name: quitar el de codigo fuente
-        run: rm -f build/libs/*-sources.jar
-      - uses: actions/upload-artifact@v7
-        with:
-          name: mochila-jar
-          path: build/libs/
+      - name: compilar
+        run: chmod +x ./gradlew && ./gradlew build -x runClientGameTest --stacktrace 2>&1 | tee compilar.log
+        shell: bash
+      - name: probar en el juego
+        if: always()
+        run: xvfb-run -a ./gradlew runClientGameTest 2>&1 | tee prueba.log
+        shell: bash
+      - name: guardar resultado
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp build/libs/*.jar compilar.log prueba.log /tmp/res/ || true
+          find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/res/ \;
+          find . -path '*crash-reports*' -name '*.txt' -exec cp {} /tmp/res/ \;
+          cd /tmp/res && git init -q -b resultado && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "Resultado de ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" resultado

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "mochila-prueba",
+  "version": "1.0.0",
+  "name": "Prueba de la mochila",
+  "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["brote.mochila.prueba.PruebaMochila"] }
+}
