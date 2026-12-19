@@ -210,7 +210,7 @@ public class PruebaMochila implements FabricClientGameTest {
             // morir en lava
             BlockPos z = inicio.offset(40, 0, 0);
             cmd("tp @p " + (z.getX() + 0.5) + " " + z.getY() + " " + (z.getZ() + 0.5));
-            m.getClientLevel().waitForChunksRender();
+            context.waitTicks(60);
             sv(p -> { Puesta.quitar(p); ItemStack s = new ItemStack(Mochila.OBJETO); Contenido c = Contenido.deObjeto(s); c.setItem(5, new ItemStack(Items.EMERALD, 7)); Puesta.poner(p, c.aObjeto()); return 0; });
             context.waitTicks(10);
             BlockPos l = z.offset(6, 0, 0);
