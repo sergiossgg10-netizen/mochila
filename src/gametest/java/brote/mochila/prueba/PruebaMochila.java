@@ -208,6 +208,9 @@ public class PruebaMochila implements FabricClientGameTest {
             }
 
             // morir en lava
+            System.out.println("PRUEBA DATO keep_inventory del mundo de prueba = " + sv(p -> ((net.minecraft.server.level.ServerLevel) p.level()).getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY)));
+            cmd("gamerule minecraft:keep_inventory false");
+            System.out.println("PRUEBA DATO keep_inventory ahora = " + sv(p -> ((net.minecraft.server.level.ServerLevel) p.level()).getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY)));
             BlockPos z = inicio.offset(40, 0, 0);
             cmd("tp @p " + (z.getX() + 0.5) + " " + z.getY() + " " + (z.getZ() + 0.5));
             context.waitTicks(60);
@@ -240,6 +243,17 @@ public class PruebaMochila implements FabricClientGameTest {
             context.waitTicks(30);
             context.clickScreenButton("deathScreen.respawn");
             context.waitTicks(40);
+
+            // con keepInventory la conserva
+            cmd("gamerule minecraft:keep_inventory true");
+            sv(p -> { Contenido c = Contenido.deObjeto(new ItemStack(Mochila.OBJETO)); c.setItem(1, new ItemStack(Items.CLAY_BALL, 6)); Puesta.poner(p, c.aObjeto()); return 0; });
+            context.waitTicks(10);
+            cmd("kill @p");
+            context.waitForScreen(DeathScreen.class);
+            context.waitTicks(30);
+            context.clickScreenButton("deathScreen.respawn");
+            context.waitTicks(40);
+            comprobar("con keepInventory la conserva puesta y llena", sv(p -> Puesta.de(p) != null && Puesta.de(p).getItem(1).getCount() == 6));
 
             // guardar la partida con ella puesta
             sv(p -> { Contenido c = Contenido.deObjeto(new ItemStack(Mochila.OBJETO)); c.setItem(3, new ItemStack(Items.APPLE, 9)); Puesta.quitar(p); Puesta.poner(p, c.aObjeto()); return 0; });
