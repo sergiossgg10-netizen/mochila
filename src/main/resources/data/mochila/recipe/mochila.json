@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "H": "minecraft:string",
+    "M": "minecraft:crafting_table",
+    "C": "minecraft:chest",
+    "F": "minecraft:furnace"
+  },
+  "pattern": [
+    "LHL",
+    "MCF",
+    "LLL"
+  ],
+  "result": {
+    "id": "mochila:mochila"
+  }
+}

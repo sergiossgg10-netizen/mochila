@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tiene_cuero": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather"
+          }
+        ]
+      }
+    },
+    "tiene_receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "mochila:mochila"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene_receta",
+      "tiene_cuero"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mochila:mochila"
+    ]
+  }
+}

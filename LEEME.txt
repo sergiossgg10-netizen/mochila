@@ -1,0 +1,14 @@
+MOCHILA 1.0.0 - Minecraft Java 26.1.2, Fabric + Fabric API
+
+Esto es el codigo del mod. Hay que compilarlo una vez para sacar el .jar:
+  - En GitHub: sube el proyecto (o este zip) y el archivo .github/workflows/compilar.yml;
+    el .jar sale en la pestana Actions, en "mochila-jar".
+  - En un ordenador con Java 25: gradlew build  -> build/libs/mochila-1.0.0.jar
+El .jar va en la carpeta "mods", junto a Fabric API.
+
+Receta:   Cuero   Hilo    Cuero
+          Mesa    Cofre   Horno
+          Cuero   Cuero   Cuero
+
+Clic derecho: la pones en el suelo.   Shift + clic derecho: te la pones.
+B: abrirla puesta.   Boton de la flecha verde: quitartela.

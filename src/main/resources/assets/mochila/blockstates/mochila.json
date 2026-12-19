@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mochila:block/mochila"
+    },
+    "facing=east": {
+      "model": "mochila:block/mochila",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mochila:block/mochila",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mochila:block/mochila",
+      "y": 270
+    }
+  }
+}

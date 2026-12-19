@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mochila",
+  "version": "${version}",
+  "name": "Mochila",
+  "description": "Una mochila que se ve puesta encima de la armadura, con espacio, mesa de crafteo y horno.",
+  "authors": ["Brote UI"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mochila/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["brote.mochila.Mochila"],
+    "client": ["brote.mochila.client.MochilaClient"]
+  },
+  "mixins": [{ "config": "mochila.client.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

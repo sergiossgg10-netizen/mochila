@@ -1,0 +1,8 @@
+{
+  "block.mochila.mochila": "Mochila",
+  "key.mochila.abrir": "Abrir la mochila",
+  "key.category.mochila.mochila": "Mochila",
+  "mochila.ya_llevas": "Ya llevas una mochila puesta",
+  "mochila.sin_hueco": "No tienes hueco en el inventario para la mochila",
+  "mochila.muerte": "Tu mochila te espera en X: %s, Y: %s, Z: %s"
+}

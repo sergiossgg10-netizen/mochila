@@ -1,0 +1,8 @@
+{
+  "block.mochila.mochila": "Backpack",
+  "key.mochila.abrir": "Open backpack",
+  "key.category.mochila.mochila": "Backpack",
+  "mochila.ya_llevas": "You are already wearing a backpack",
+  "mochila.sin_hueco": "No free inventory slot for the backpack",
+  "mochila.muerte": "Your backpack is waiting at X: %s, Y: %s, Z: %s"
+}
