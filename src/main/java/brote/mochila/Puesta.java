@@ -33,6 +33,9 @@ public final class Puesta {
         }
         jugador.setAttached(Mochila.PUESTA, Contenido.deObjeto(objeto));
         jugador.setAttached(Mochila.SE_VE, true);
+        if (Diseno.de(objeto) != Diseno.EXPLORADOR) {
+            jugador.setAttached(Mochila.DISENO_PUESTO, Diseno.de(objeto));
+        }
         objeto.shrink(1);
         sonido(jugador);
         return true;
@@ -41,6 +44,7 @@ public final class Puesta {
     public static void quitar(Player jugador) {
         jugador.removeAttached(Mochila.PUESTA);
         jugador.removeAttached(Mochila.SE_VE);
+        jugador.removeAttached(Mochila.DISENO_PUESTO);
     }
 
     public static void sonido(Player jugador) {
@@ -105,7 +109,8 @@ public final class Puesta {
         }
 
         if (sitio != null) {
-            BlockState estado = Mochila.BLOQUE.defaultBlockState().setValue(MochilaBlock.FACING, jugador.getDirection().getOpposite());
+            BlockState estado = Mochila.BLOQUE.defaultBlockState().setValue(MochilaBlock.FACING, jugador.getDirection().getOpposite())
+                    .setValue(MochilaBlock.DISENO, c.diseno());
             donde.setBlockAndUpdate(sitio, estado);
             if (donde.getBlockEntity(sitio) instanceof MochilaBlockEntity bloque) {
                 bloque.poner(c);

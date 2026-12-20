@@ -1,7 +1,9 @@
 package brote.mochila.client.mixin;
 
+import brote.mochila.Diseno;
 import brote.mochila.Mochila;
 import brote.mochila.client.MochilaClient;
+import brote.mochila.mono.Monos;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -16,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AvatarRendererMixin<T extends Avatar & ClientAvatarEntity> {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
     private void mochila$apuntar(T jugador, AvatarRenderState estado, float parcial, CallbackInfo ci) {
-        estado.setData(MochilaClient.LLEVA_MOCHILA, jugador.getAttachedOrElse(Mochila.SE_VE, false));
+        estado.setData(MochilaClient.LLEVA_MOCHILA, jugador.getAttachedOrElse(Mochila.SE_VE, false) ? jugador.getAttachedOrElse(Mochila.DISENO_PUESTO, Diseno.EXPLORADOR) : null);
+        estado.setData(MochilaClient.MONOS, jugador.getAttachedOrElse(Monos.HOMBROS, 0));
     }
 }

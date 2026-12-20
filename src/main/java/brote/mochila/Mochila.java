@@ -1,5 +1,6 @@
 package brote.mochila;
 
+import brote.mochila.mono.Monos;
 import com.mojang.serialization.Codec;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -38,6 +39,10 @@ public class Mochila implements ModInitializer {
     public static final DataComponentType<EstadoHorno> HORNO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id("horno"),
             DataComponentType.<EstadoHorno>builder().persistent(EstadoHorno.CODEC).networkSynchronized(EstadoHorno.STREAM_CODEC).build());
 
+    /** El aspecto de la mochila; si no lo lleva, es la de siempre. */
+    public static final DataComponentType<Diseno> DISENO = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id("diseno"),
+            DataComponentType.<Diseno>builder().persistent(Diseno.CODEC).networkSynchronized(Diseno.STREAM_CODEC).build());
+
     private static final ResourceKey<Block> CLAVE_BLOQUE = ResourceKey.create(Registries.BLOCK, id("mochila"));
     private static final ResourceKey<Item> CLAVE_OBJETO = ResourceKey.create(Registries.ITEM, id("mochila"));
 
@@ -62,6 +67,10 @@ public class Mochila implements ModInitializer {
     public static final AttachmentType<Boolean> SE_VE = AttachmentRegistry.create(id("se_ve"), b -> b
             .persistent(Codec.BOOL).copyOnDeath().syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all()));
 
+    /** Qué diseño lleva, si no es el de siempre. */
+    public static final AttachmentType<Diseno> DISENO_PUESTO = AttachmentRegistry.create(id("diseno_puesto"), b -> b
+            .persistent(Diseno.CODEC).copyOnDeath().syncWith(Diseno.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
     public static Identifier id(String nombre) {
         return Identifier.fromNamespaceAndPath(MOD_ID, nombre);
     }
@@ -74,6 +83,7 @@ public class Mochila implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(servidor -> {
             for (ServerPlayer jugador : servidor.getPlayerList().getPlayers()) {
                 Puesta.tic(jugador);
+                Monos.tic(jugador);
             }
         });
 
@@ -91,6 +101,11 @@ public class Mochila implements ModInitializer {
             }
         });
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(salida -> salida.accept(OBJETO));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(salida -> {
+            for (Diseno diseno : Diseno.values()) {
+                salida.accept(diseno.objeto());
+            }
+        });
+        Monos.iniciar();
     }
 }

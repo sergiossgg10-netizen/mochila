@@ -1,0 +1,768 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mochila": "mochila:block/mochila_selva",
+    "particle": "mochila:block/particula_selva"
+  },
+  "elements": [
+    {
+      "name": "cuerpo",
+      "from": [
+        3.5,
+        0,
+        7.05
+      ],
+      "to": [
+        12.5,
+        10.0,
+        11.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.25,
+            1.0,
+            6.5,
+            3.5
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            1.0,
+            3.25,
+            3.5
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.0,
+            1.0,
+            3.5
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            3.25,
+            1.0,
+            4.25,
+            3.5
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            0.0,
+            3.25,
+            1.0
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            0.0,
+            5.5,
+            1.0
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "bolsillo",
+      "from": [
+        4.5,
+        0.5,
+        5.45
+      ],
+      "to": [
+        11.5,
+        4.5,
+        7.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            4.0,
+            14.0,
+            5.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            4.0,
+            11.75,
+            5.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            4.0,
+            10.0,
+            5.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            11.75,
+            4.0,
+            12.25,
+            5.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            3.5,
+            11.75,
+            4.0
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            3.5,
+            13.5,
+            4.0
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "tapa",
+      "from": [
+        3.1,
+        7.7,
+        6.55
+      ],
+      "to": [
+        12.9,
+        10.5,
+        11.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            1.25,
+            15.5,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            9.25,
+            1.25,
+            11.75,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            1.25,
+            9.25,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            11.75,
+            1.25,
+            13.0,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            9.25,
+            0.0,
+            11.75,
+            1.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            11.75,
+            0.0,
+            14.25,
+            1.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "lado_izquierdo",
+      "from": [
+        12.5,
+        0.5,
+        7.45
+      ],
+      "to": [
+        14.2,
+        5.5,
+        10.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            4.25,
+            2.5,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            0.75,
+            4.25,
+            1.25,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.25,
+            0.75,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            1.25,
+            4.25,
+            2.0,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            0.75,
+            3.5,
+            1.25,
+            4.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            1.25,
+            3.5,
+            1.75,
+            4.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "horno",
+      "from": [
+        1.8,
+        0.5,
+        7.45
+      ],
+      "to": [
+        3.5,
+        5.5,
+        10.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            4.25,
+            5.0,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            3.25,
+            4.25,
+            3.75,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            4.25,
+            3.25,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            3.75,
+            4.25,
+            4.5,
+            5.5
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            3.5,
+            3.75,
+            4.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            3.5,
+            4.25,
+            4.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "saco",
+      "from": [
+        2.5,
+        10.5,
+        7.45
+      ],
+      "to": [
+        13.5,
+        13.5,
+        10.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.25,
+            6.25,
+            7.0,
+            7.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            0.75,
+            6.25,
+            3.5,
+            7.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.25,
+            0.75,
+            7.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            6.25,
+            4.25,
+            7.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            0.75,
+            5.5,
+            3.5,
+            6.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            5.5,
+            6.25,
+            6.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "correa",
+      "from": [
+        10.3,
+        2.0,
+        11.05
+      ],
+      "to": [
+        11.8,
+        9.0,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.25,
+            8.0,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            6.75,
+            0.25,
+            7.25,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0.25,
+            6.75,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            0.25,
+            7.5,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            0.0,
+            7.25,
+            0.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            7.25,
+            0.0,
+            7.75,
+            0.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "correa",
+      "from": [
+        4.2,
+        2.0,
+        11.05
+      ],
+      "to": [
+        5.7,
+        9.0,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.25,
+            8.0,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            6.75,
+            0.25,
+            7.25,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0.25,
+            6.75,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            0.25,
+            7.5,
+            2.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            0.0,
+            7.25,
+            0.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            7.25,
+            0.0,
+            7.75,
+            0.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "adorno_0",
+      "from": [
+        9.0,
+        13.5,
+        7.4
+      ],
+      "to": [
+        11.6,
+        14.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.25,
+            2.75,
+            11.0,
+            3.0
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            8.75,
+            2.75,
+            9.5,
+            3.0
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            2.75,
+            8.75,
+            3.0
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            2.75,
+            10.25,
+            3.0
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            8.75,
+            2.0,
+            9.5,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            2.0,
+            10.25,
+            2.75
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "adorno_1",
+      "from": [
+        7.8,
+        13.9,
+        7.3
+      ],
+      "to": [
+        10.2,
+        14.4,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            2.5,
+            13.0,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            2.5,
+            12.0,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            11.0,
+            2.5,
+            11.5,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            2.5,
+            12.5,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            2.0,
+            12.0,
+            2.5
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            12.0,
+            2.0,
+            12.5,
+            2.5
+          ],
+          "texture": "#mochila"
+        }
+      }
+    },
+    {
+      "name": "adorno_2",
+      "from": [
+        3.2,
+        4.1,
+        6.35
+      ],
+      "to": [
+        4.8,
+        5.7,
+        7.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.0,
+            2.25,
+            14.5,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "south": {
+          "uv": [
+            13.25,
+            2.25,
+            13.75,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            2.25,
+            13.25,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "east": {
+          "uv": [
+            13.75,
+            2.25,
+            14.0,
+            2.75
+          ],
+          "texture": "#mochila"
+        },
+        "up": {
+          "uv": [
+            13.25,
+            2.0,
+            13.75,
+            2.25
+          ],
+          "texture": "#mochila"
+        },
+        "down": {
+          "uv": [
+            13.75,
+            2.0,
+            14.25,
+            2.25
+          ],
+          "texture": "#mochila"
+        }
+      }
+    }
+  ]
+}

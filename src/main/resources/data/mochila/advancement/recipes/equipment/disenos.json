@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tiene_mochila": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mochila:mochila"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene_mochila"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mochila:mochila_explorador",
+      "mochila:mochila_selva",
+      "mochila:mochila_templo",
+      "mochila:mochila_capuchino",
+      "mochila:mochila_minero",
+      "mochila:mochila_nether",
+      "mochila:mochila_end",
+      "mochila:mochila_tortuga"
+    ]
+  }
+}

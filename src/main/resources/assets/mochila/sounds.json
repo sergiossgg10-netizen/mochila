@@ -1,0 +1,29 @@
+{
+  "entity.capuchino.habla": {
+    "subtitle": "subtitles.mochila.capuchino.habla",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.capuchino.herido": {
+    "subtitle": "subtitles.mochila.capuchino.herido",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.capuchino.muere": {
+    "subtitle": "subtitles.mochila.capuchino.muere",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.death",
+        "type": "event"
+      }
+    ]
+  }
+}

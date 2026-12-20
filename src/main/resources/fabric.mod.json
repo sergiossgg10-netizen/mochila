@@ -3,7 +3,7 @@
   "id": "mochila",
   "version": "${version}",
   "name": "Mochila",
-  "description": "Una mochila que se ve puesta encima de la armadura, con espacio, mesa de crafteo y horno.",
+  "description": "Una mochila que se ve puesta encima de la armadura, con espacio, mesa de crafteo y horno. Y un mono capuchino que se te sube al hombro.",
   "authors": ["Brote UI"],
   "license": "All-Rights-Reserved",
   "icon": "assets/mochila/icon.png",

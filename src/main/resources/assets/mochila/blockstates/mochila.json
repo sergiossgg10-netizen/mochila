@@ -1,18 +1,123 @@
 {
   "variants": {
-    "facing=north": {
+    "diseno=explorador,facing=north": {
       "model": "mochila:block/mochila"
     },
-    "facing=east": {
+    "diseno=explorador,facing=east": {
       "model": "mochila:block/mochila",
       "y": 90
     },
-    "facing=south": {
+    "diseno=explorador,facing=south": {
       "model": "mochila:block/mochila",
       "y": 180
     },
-    "facing=west": {
+    "diseno=explorador,facing=west": {
       "model": "mochila:block/mochila",
+      "y": 270
+    },
+    "diseno=selva,facing=north": {
+      "model": "mochila:block/mochila_selva"
+    },
+    "diseno=selva,facing=east": {
+      "model": "mochila:block/mochila_selva",
+      "y": 90
+    },
+    "diseno=selva,facing=south": {
+      "model": "mochila:block/mochila_selva",
+      "y": 180
+    },
+    "diseno=selva,facing=west": {
+      "model": "mochila:block/mochila_selva",
+      "y": 270
+    },
+    "diseno=templo,facing=north": {
+      "model": "mochila:block/mochila_templo"
+    },
+    "diseno=templo,facing=east": {
+      "model": "mochila:block/mochila_templo",
+      "y": 90
+    },
+    "diseno=templo,facing=south": {
+      "model": "mochila:block/mochila_templo",
+      "y": 180
+    },
+    "diseno=templo,facing=west": {
+      "model": "mochila:block/mochila_templo",
+      "y": 270
+    },
+    "diseno=capuchino,facing=north": {
+      "model": "mochila:block/mochila_capuchino"
+    },
+    "diseno=capuchino,facing=east": {
+      "model": "mochila:block/mochila_capuchino",
+      "y": 90
+    },
+    "diseno=capuchino,facing=south": {
+      "model": "mochila:block/mochila_capuchino",
+      "y": 180
+    },
+    "diseno=capuchino,facing=west": {
+      "model": "mochila:block/mochila_capuchino",
+      "y": 270
+    },
+    "diseno=minero,facing=north": {
+      "model": "mochila:block/mochila_minero"
+    },
+    "diseno=minero,facing=east": {
+      "model": "mochila:block/mochila_minero",
+      "y": 90
+    },
+    "diseno=minero,facing=south": {
+      "model": "mochila:block/mochila_minero",
+      "y": 180
+    },
+    "diseno=minero,facing=west": {
+      "model": "mochila:block/mochila_minero",
+      "y": 270
+    },
+    "diseno=nether,facing=north": {
+      "model": "mochila:block/mochila_nether"
+    },
+    "diseno=nether,facing=east": {
+      "model": "mochila:block/mochila_nether",
+      "y": 90
+    },
+    "diseno=nether,facing=south": {
+      "model": "mochila:block/mochila_nether",
+      "y": 180
+    },
+    "diseno=nether,facing=west": {
+      "model": "mochila:block/mochila_nether",
+      "y": 270
+    },
+    "diseno=end,facing=north": {
+      "model": "mochila:block/mochila_end"
+    },
+    "diseno=end,facing=east": {
+      "model": "mochila:block/mochila_end",
+      "y": 90
+    },
+    "diseno=end,facing=south": {
+      "model": "mochila:block/mochila_end",
+      "y": 180
+    },
+    "diseno=end,facing=west": {
+      "model": "mochila:block/mochila_end",
+      "y": 270
+    },
+    "diseno=tortuga,facing=north": {
+      "model": "mochila:block/mochila_tortuga"
+    },
+    "diseno=tortuga,facing=east": {
+      "model": "mochila:block/mochila_tortuga",
+      "y": 90
+    },
+    "diseno=tortuga,facing=south": {
+      "model": "mochila:block/mochila_tortuga",
+      "y": 180
+    },
+    "diseno=tortuga,facing=west": {
+      "model": "mochila:block/mochila_tortuga",
       "y": 270
     }
   }

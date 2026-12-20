@@ -4,5 +4,17 @@
   "key.category.mochila.mochila": "Mochila",
   "mochila.ya_llevas": "Ya llevas una mochila puesta",
   "mochila.sin_hueco": "No tienes hueco en el inventario para la mochila",
-  "mochila.muerte": "Tu mochila te espera en X: %s, Y: %s, Z: %s"
+  "mochila.muerte": "Tu mochila te espera en X: %s, Y: %s, Z: %s",
+  "block.mochila.mochila.selva": "Mochila de la selva",
+  "block.mochila.mochila.templo": "Mochila del templo perdido",
+  "block.mochila.mochila.capuchino": "Mochila capuchina",
+  "block.mochila.mochila.minero": "Mochila de minero",
+  "block.mochila.mochila.nether": "Mochila del Nether",
+  "block.mochila.mochila.end": "Mochila del End",
+  "block.mochila.mochila.tortuga": "Mochila de tortuga marina",
+  "entity.mochila.capuchino": "Mono capuchino",
+  "item.mochila.huevo_capuchino": "Huevo generador de mono capuchino",
+  "subtitles.mochila.capuchino.habla": "Mono capuchino parlotea",
+  "subtitles.mochila.capuchino.herido": "Mono capuchino herido",
+  "subtitles.mochila.capuchino.muere": "Mono capuchino muere"
 }
