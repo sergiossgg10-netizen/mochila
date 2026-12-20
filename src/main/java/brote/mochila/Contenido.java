@@ -91,6 +91,10 @@ public class Contenido implements Container {
         return c;
     }
 
+    public Diseno diseno() {
+        return Diseno.de(this.base);
+    }
+
     public ItemStack aObjeto() {
         ItemStack mochila = this.base.isEmpty() ? new ItemStack(Mochila.OBJETO) : this.base.copy();
         if (!this.isEmpty()) {

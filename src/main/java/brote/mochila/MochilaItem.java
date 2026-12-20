@@ -1,5 +1,6 @@
 package brote.mochila;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +28,12 @@ public class MochilaItem extends BlockItem {
             return ponersela(contexto.getLevel(), jugador, contexto.getHand());
         }
         return super.useOn(contexto);
+    }
+
+    @Override
+    public Component getName(ItemStack objeto) {
+        Diseno diseno = Diseno.de(objeto);
+        return diseno == Diseno.EXPLORADOR ? super.getName(objeto) : Component.translatable("block.mochila.mochila." + diseno.getSerializedName());
     }
 
     private static InteractionResult ponersela(Level mundo, Player jugador, InteractionHand mano) {

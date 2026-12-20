@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "group": "mochila_diseno",
+  "input": "mochila:mochila",
+  "material": "minecraft:turtle_scute",
+  "result": {
+    "id": "mochila:mochila",
+    "components": {
+      "mochila:diseno": "tortuga"
+    }
+  }
+}

@@ -31,6 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** La mochila colocada en el suelo. */
 public class MochilaBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Diseno> DISENO = EnumProperty.create("diseno", Diseno.class);
     private static final VoxelShape NORTE = Block.box(2, 0, 5, 14, 14, 12);
     private static final VoxelShape SUR = Block.box(2, 0, 4, 14, 14, 11);
     private static final VoxelShape OESTE = Block.box(5, 0, 2, 12, 14, 14);
@@ -38,7 +39,7 @@ public class MochilaBlock extends BaseEntityBlock {
 
     public MochilaBlock(Properties propiedades) {
         super(propiedades);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DISENO, Diseno.EXPLORADOR));
     }
 
     @Override
@@ -48,12 +49,13 @@ public class MochilaBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, DISENO);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext contexto) {
-        return this.defaultBlockState().setValue(FACING, contexto.getHorizontalDirection().getOpposite());
+        return this.defaultBlockState().setValue(FACING, contexto.getHorizontalDirection().getOpposite())
+                .setValue(DISENO, Diseno.de(contexto.getItemInHand()));
     }
 
     @Override
@@ -103,7 +105,7 @@ public class MochilaBlock extends BaseEntityBlock {
         if (parametros.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MochilaBlockEntity mochila) {
             return List.of(mochila.contenido().aObjeto());
         }
-        return List.of(new ItemStack(Mochila.OBJETO));
+        return List.of(estado.getValue(DISENO).objeto());
     }
 
     /** En creativo los bloques no sueltan nada: si lleva cosas dentro, la soltamos igualmente. */
@@ -117,6 +119,6 @@ public class MochilaBlock extends BaseEntityBlock {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader mundo, BlockPos pos, BlockState estado, boolean conDatos) {
-        return new ItemStack(Mochila.OBJETO);
+        return estado.getValue(DISENO).objeto();
     }
 }

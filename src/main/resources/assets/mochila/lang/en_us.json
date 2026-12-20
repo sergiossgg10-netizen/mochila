@@ -4,5 +4,17 @@
   "key.category.mochila.mochila": "Backpack",
   "mochila.ya_llevas": "You are already wearing a backpack",
   "mochila.sin_hueco": "No free inventory slot for the backpack",
-  "mochila.muerte": "Your backpack is waiting at X: %s, Y: %s, Z: %s"
+  "mochila.muerte": "Your backpack is waiting at X: %s, Y: %s, Z: %s",
+  "block.mochila.mochila.selva": "Jungle Backpack",
+  "block.mochila.mochila.templo": "Lost Temple Backpack",
+  "block.mochila.mochila.capuchino": "Capuchin Backpack",
+  "block.mochila.mochila.minero": "Miner Backpack",
+  "block.mochila.mochila.nether": "Nether Backpack",
+  "block.mochila.mochila.end": "End Backpack",
+  "block.mochila.mochila.tortuga": "Sea Turtle Backpack",
+  "entity.mochila.capuchino": "Capuchin Monkey",
+  "item.mochila.huevo_capuchino": "Capuchin Monkey Spawn Egg",
+  "subtitles.mochila.capuchino.habla": "Capuchin chatters",
+  "subtitles.mochila.capuchino.herido": "Capuchin hurts",
+  "subtitles.mochila.capuchino.muere": "Capuchin dies"
 }

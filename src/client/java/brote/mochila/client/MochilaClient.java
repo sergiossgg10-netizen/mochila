@@ -1,7 +1,12 @@
 package brote.mochila.client;
 
 import brote.mochila.AbrirMochila;
+import brote.mochila.Diseno;
 import brote.mochila.Mochila;
+import brote.mochila.client.mono.CapuchinoModel;
+import brote.mochila.client.mono.CapuchinoRenderer;
+import brote.mochila.client.mono.HombroLayer;
+import brote.mochila.mono.Monos;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -12,11 +17,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
 public class MochilaClient implements ClientModInitializer {
-    /** Si el jugador que se va a dibujar lleva mochila. */
-    public static final RenderStateDataKey<Boolean> LLEVA_MOCHILA = RenderStateDataKey.create(() -> "lleva mochila");
+    /** Qué mochila lleva el jugador que se va a dibujar; vacío si no lleva. */
+    public static final RenderStateDataKey<Diseno> LLEVA_MOCHILA = RenderStateDataKey.create(() -> "lleva mochila");
+    /** Los monos que lleva en los hombros. */
+    public static final RenderStateDataKey<Integer> MONOS = RenderStateDataKey.create(() -> "monos en los hombros");
 
     private static final KeyMapping.Category CATEGORIA = KeyMapping.Category.register(Mochila.id("mochila"));
     private static final KeyMapping ABRIR = KeyMappingHelper.registerKeyMapping(
@@ -26,11 +34,16 @@ public class MochilaClient implements ClientModInitializer {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public void onInitializeClient() {
         MenuScreens.register(Mochila.MENU, MochilaScreen::new);
-        ModelLayerRegistry.registerModelLayer(MochilaModel.CAPA, MochilaModel::crear);
+        for (Diseno diseno : Diseno.values()) {
+            ModelLayerRegistry.registerModelLayer(MochilaModel.capa(diseno), () -> MochilaModel.crear(diseno));
+        }
+        ModelLayerRegistry.registerModelLayer(CapuchinoModel.CAPA, CapuchinoModel::crear);
+        EntityRenderers.register(Monos.CAPUCHINO, CapuchinoRenderer::new);
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((tipo, dibujante, registro, contexto) -> {
             if (dibujante instanceof AvatarRenderer) {
-                registro.register(new MochilaLayer((AvatarRenderer) dibujante, new MochilaModel(contexto.bakeLayer(MochilaModel.CAPA))));
+                registro.register(new MochilaLayer((AvatarRenderer) dibujante, contexto));
+                registro.register(new HombroLayer((AvatarRenderer) dibujante, new CapuchinoModel(contexto.bakeLayer(CapuchinoModel.CAPA))));
             }
         });
 

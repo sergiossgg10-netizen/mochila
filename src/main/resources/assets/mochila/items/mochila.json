@@ -1,6 +1,62 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mochila:item/mochila"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "mochila:diseno",
+    "cases": [
+      {
+        "when": "selva",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_selva"
+        }
+      },
+      {
+        "when": "templo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_templo"
+        }
+      },
+      {
+        "when": "capuchino",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_capuchino"
+        }
+      },
+      {
+        "when": "minero",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_minero"
+        }
+      },
+      {
+        "when": "nether",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_nether"
+        }
+      },
+      {
+        "when": "end",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_end"
+        }
+      },
+      {
+        "when": "tortuga",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mochila:item/mochila_tortuga"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mochila:item/mochila"
+    }
   }
 }
