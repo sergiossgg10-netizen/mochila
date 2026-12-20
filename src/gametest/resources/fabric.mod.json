@@ -4,5 +4,10 @@
   "version": "1.0.0",
   "name": "Prueba de la mochila",
   "environment": "*",
-  "entrypoints": { "fabric-client-gametest": ["brote.mochila.prueba.PruebaMochila"] }
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "brote.mochila.prueba.PruebaMono",
+      "brote.mochila.prueba.PruebaMochila"
+    ]
+  }
 }
