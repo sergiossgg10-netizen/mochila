@@ -1,0 +1,95 @@
+         2: invokevirtual #879                // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+         7: invokevirtual #195                // Method isTame:()Z
+        10: ifeq          325
+        15: invokevirtual #883                // Method isFood:(Lnet/minecraft/world/item/ItemStack;)Z
+        18: ifeq          46
+        22: invokevirtual #575                // Method getHealth:()F
+        26: invokevirtual #887                // Method getMaxHealth:()F
+        30: ifge          46
+        37: fconst_2
+        38: fconst_2
+        39: invokevirtual #890                // Method feed:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;FF)V
+        42: getstatic     #894                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+        47: getstatic     #900                // Field net/minecraft/tags/ItemTags.WOLF_COLLAR_DYES:Lnet/minecraft/tags/TagKey;
+        50: invokevirtual #905                // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/tags/TagKey;)Z
+        53: ifeq          109
+        58: invokevirtual #875                // Method isOwnedBy:(Lnet/minecraft/world/entity/LivingEntity;)Z
+        61: ifeq          109
+        65: getstatic     #906                // Field net/minecraft/core/component/DataComponents.DYE:Lnet/minecraft/core/component/DataComponentType;
+        68: invokevirtual #909                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        78: ifnull        106
+        84: invokevirtual #268                // Method getCollarColor:()Lnet/minecraft/world/item/DyeColor;
+        87: if_acmpeq     106
+        93: invokevirtual #292                // Method setCollarColor:(Lnet/minecraft/world/item/DyeColor;)V
+        97: iconst_1
+        99: invokevirtual #910                // Method net/minecraft/world/item/ItemStack.consume:(ILnet/minecraft/world/entity/LivingEntity;)V
+       102: getstatic     #894                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+       111: getstatic     #788                // Field net/minecraft/world/entity/EquipmentSlot.BODY:Lnet/minecraft/world/entity/EquipmentSlot;
+       114: invokevirtual #914                // Method isEquippableInSlot:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;)Z
+       117: ifeq          161
+       121: invokevirtual #918                // Method isWearingBodyArmor:()Z
+       124: ifne          161
+       129: invokevirtual #875                // Method isOwnedBy:(Lnet/minecraft/world/entity/LivingEntity;)Z
+       132: ifeq          161
+       136: invokevirtual #184                // Method isBaby:()Z
+       139: ifne          161
+       144: iconst_1
+       145: invokevirtual #921                // Method net/minecraft/world/item/ItemStack.copyWithCount:(I)Lnet/minecraft/world/item/ItemStack;
+       148: invokevirtual #925                // Method setBodyArmorItem:(Lnet/minecraft/world/item/ItemStack;)V
+       152: iconst_1
+       154: invokevirtual #910                // Method net/minecraft/world/item/ItemStack.consume:(ILnet/minecraft/world/entity/LivingEntity;)V
+       157: getstatic     #894                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+       162: invokevirtual #750                // Method isInSittingPose:()Z
+       165: ifeq          256
+       169: invokevirtual #918                // Method isWearingBodyArmor:()Z
+       172: ifeq          256
+       177: invokevirtual #875                // Method isOwnedBy:(Lnet/minecraft/world/entity/LivingEntity;)Z
+       180: ifeq          256
+       184: invokevirtual #772                // Method getBodyArmorItem:()Lnet/minecraft/world/item/ItemStack;
+       187: invokevirtual #929                // Method net/minecraft/world/item/ItemStack.isDamaged:()Z
+       190: ifeq          256
+       194: invokevirtual #772                // Method getBodyArmorItem:()Lnet/minecraft/world/item/ItemStack;
+       198: invokevirtual #932                // Method net/minecraft/world/item/ItemStack.isValidRepairItem:(Lnet/minecraft/world/item/ItemStack;)Z
+       201: ifeq          256
+       205: iconst_1
+       206: invokevirtual #935                // Method net/minecraft/world/item/ItemStack.shrink:(I)V
+       210: getstatic     #939                // Field net/minecraft/sounds/SoundEvents.WOLF_ARMOR_REPAIR:Lnet/minecraft/sounds/SoundEvent;
+       213: invokevirtual #814                // Method playSound:(Lnet/minecraft/sounds/SoundEvent;)V
+       217: invokevirtual #772                // Method getBodyArmorItem:()Lnet/minecraft/world/item/ItemStack;
+       224: invokevirtual #781                // Method net/minecraft/world/item/ItemStack.getMaxDamage:()I
+       237: iconst_0
+       240: invokevirtual #776                // Method net/minecraft/world/item/ItemStack.getDamageValue:()I
+       246: invokestatic  #943                // Method java/lang/Math.max:(II)I
+       249: invokevirtual #947                // Method net/minecraft/world/item/ItemStack.setDamageValue:(I)V
+       252: getstatic     #894                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+       259: invokespecial #950                // Method net/minecraft/world/entity/TamableAnimal.mobInteract:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+       266: invokeinterface #954,  1          // InterfaceMethod net/minecraft/world/InteractionResult.consumesAction:()Z
+       271: ifne          322
+       276: invokevirtual #875                // Method isOwnedBy:(Lnet/minecraft/world/entity/LivingEntity;)Z
+       279: ifeq          322
+       284: invokevirtual #957                // Method isOrderedToSit:()Z
+       287: ifne          294
+       290: iconst_1
+       294: iconst_0
+       295: invokevirtual #760                // Method setOrderedToSit:(Z)V
+       299: iconst_0
+       300: putfield      #960                // Field jumping:Z
+       304: getfield      #963                // Field navigation:Lnet/minecraft/world/entity/ai/navigation/PathNavigation;
+       307: invokevirtual #967                // Method net/minecraft/world/entity/ai/navigation/PathNavigation.stop:()V
+       311: aconst_null
+       312: invokevirtual #972                // Method setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+       315: getstatic     #894                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+       318: invokevirtual #976                // Method net/minecraft/world/InteractionResult$Success.withoutItem:()Lnet/minecraft/world/InteractionResult$Success;
+       326: invokevirtual #501                // Method level:()Lnet/minecraft/world/level/Level;
+       329: invokevirtual #609                // Method net/minecraft/world/level/Level.isClientSide:()Z
+       332: ifne          367
+       336: getstatic     #982                // Field net/minecraft/world/item/Items.BONE:Lnet/minecraft/world/item/Item;
+       339: invokevirtual #842                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+       342: ifeq          367
+       346: invokevirtual #210                // Method isAngry:()Z
+       349: ifne          367
+       353: iconst_1
+       355: invokevirtual #910                // Method net/minecraft/world/item/ItemStack.consume:(ILnet/minecraft/world/entity/LivingEntity;)V
+       360: invokevirtual #985                // Method tryToTame:(Lnet/minecraft/world/entity/player/Player;)V
+       363: getstatic     #989                // Field net/minecraft/world/InteractionResult.SUCCESS_SERVER:Lnet/minecraft/world/InteractionResult$Success;
+       370: invokespecial #950                // Method net/minecraft/world/entity/TamableAnimal.mobInteract:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;

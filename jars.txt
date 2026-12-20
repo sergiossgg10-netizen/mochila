@@ -1,0 +1,4 @@
+/home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-clientonly-deobf/26.1.2/minecraft-clientonly-deobf-26.1.2.jar
+/home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.1.2/minecraft-common-deobf-26.1.2.jar
+/home/runner/work/mochila/mochila/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-e132aec792/26.1.2/minecraft-common-e132aec792-26.1.2.jar
+/home/runner/work/mochila/mochila/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-e132aec792/26.1.2/minecraft-clientOnly-e132aec792-26.1.2.jar

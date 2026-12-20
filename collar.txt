@@ -1,0 +1,27 @@
+  private static final net.minecraft.resources.Identifier WOLF_COLLAR_LOCATION;
+  private static final net.minecraft.resources.Identifier WOLF_BABY_COLLAR_LOCATION;
+  public net.minecraft.client.renderer.entity.layers.WolfCollarLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.WolfRenderState, net.minecraft.client.model.animal.wolf.WolfModel>);
+         2: invokespecial #1                  // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.WolfRenderState, float, float);
+         2: getfield      #7                  // Field net/minecraft/client/renderer/entity/state/WolfRenderState.collarColor:Lnet/minecraft/world/item/DyeColor;
+        14: getfield      #13                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.isInvisible:Z
+        23: invokevirtual #17                 // Method net/minecraft/world/item/DyeColor.getTextureDiffuseColor:()I
+        30: getfield      #23                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.isBaby:Z
+        36: getstatic     #26                 // Field WOLF_BABY_COLLAR_LOCATION:Lnet/minecraft/resources/Identifier;
+        42: getstatic     #32                 // Field WOLF_COLLAR_LOCATION:Lnet/minecraft/resources/Identifier;
+        48: iconst_1
+        49: invokeinterface #35,  2           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+        55: invokevirtual #41                 // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+        63: invokestatic  #45                 // Method net/minecraft/client/renderer/rendertype/RenderTypes.entityCutout:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        67: getstatic     #51                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        72: aconst_null
+        75: getfield      #57                 // Field net/minecraft/client/renderer/entity/state/WolfRenderState.outlineColor:I
+        78: aconst_null
+        79: invokeinterface #60,  11          // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+        13: invokevirtual #66                 // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/WolfRenderState;FF)V
+  static {};
+         2: invokestatic  #72                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #32                 // Field WOLF_COLLAR_LOCATION:Lnet/minecraft/resources/Identifier;
+        10: invokestatic  #72                 // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #26                 // Field WOLF_BABY_COLLAR_LOCATION:Lnet/minecraft/resources/Identifier;

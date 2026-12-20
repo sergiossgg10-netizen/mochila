@@ -1,0 +1,144 @@
+  public void handleShoulderEntities();
+         2: invokevirtual #460                // Method getShoulderEntityLeft:()Lnet/minecraft/nbt/CompoundTag;
+         5: invokevirtual #1098               // Method playShoulderEntityAmbientSound:(Lnet/minecraft/nbt/CompoundTag;)V
+        10: invokevirtual #467                // Method getShoulderEntityRight:()Lnet/minecraft/nbt/CompoundTag;
+        13: invokevirtual #1098               // Method playShoulderEntityAmbientSound:(Lnet/minecraft/nbt/CompoundTag;)V
+        17: getfield      #1101               // Field fallDistance:D
+        20: ldc2_w        #1105               // double 0.5d
+        24: ifgt          58
+        28: invokevirtual #1107               // Method isInWater:()Z
+        31: ifne          58
+        35: invokevirtual #1110               // Method getAbilities:()Lnet/minecraft/world/entity/player/Abilities;
+        38: getfield      #1114               // Field net/minecraft/world/entity/player/Abilities.flying:Z
+        41: ifne          58
+        45: invokevirtual #356                // Method isSleeping:()Z
+        48: ifne          58
+        52: getfield      #1119               // Field isInPowderSnow:Z
+        55: ifeq          62
+        59: invokevirtual #1122               // Method removeEntitiesOnShoulder:()V
+  private void playShoulderEntityAmbientSound(net.minecraft.nbt.CompoundTag);
+         1: invokevirtual #464                // Method net/minecraft/nbt/CompoundTag.isEmpty:()Z
+         4: ifne          18
+         8: ldc_w         #1125               // String Silent
+        12: invokevirtual #1127               // Method net/minecraft/nbt/CompoundTag.getBooleanOr:(Ljava/lang/String;Z)Z
+        15: ifeq          19
+        20: getfield      #1128               // Field random:Lnet/minecraft/util/RandomSource;
+        26: invokeinterface #1132,  2         // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+        31: ifne          113
+        35: ldc_w         #1138               // String id
+        38: getstatic     #1140               // Field net/minecraft/world/entity/EntityType.CODEC:Lcom/mojang/serialization/Codec;
+        41: invokevirtual #1141               // Method net/minecraft/nbt/CompoundTag.read:(Ljava/lang/String;Lcom/mojang/serialization/Codec;)Ljava/util/Optional;
+        45: invokevirtual #333                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        53: getstatic     #1142               // Field net/minecraft/world/entity/EntityType.PARROT:Lnet/minecraft/world/entity/EntityType;
+        56: if_acmpne     113
+        60: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        64: invokestatic  #1146               // Method net/minecraft/world/entity/animal/parrot/Parrot.imitateNearbyMobs:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;)Z
+        67: ifne          113
+        71: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        76: invokevirtual #1152               // Method getX:()D
+        80: invokevirtual #1153               // Method getY:()D
+        84: invokevirtual #1154               // Method getZ:()D
+        88: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        92: getfield      #1128               // Field random:Lnet/minecraft/util/RandomSource;
+        95: invokestatic  #1155               // Method net/minecraft/world/entity/animal/parrot/Parrot.getAmbient:(Lnet/minecraft/world/level/Level;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/sounds/SoundEvent;
+  public boolean setEntityOnShoulder(net.minecraft.nbt.CompoundTag);
+         1: invokevirtual #557                // Method isPassenger:()Z
+         4: ifne          28
+         8: invokevirtual #1171               // Method onGround:()Z
+        11: ifeq          28
+        15: invokevirtual #1107               // Method isInWater:()Z
+        18: ifne          28
+        22: getfield      #1119               // Field isInPowderSnow:Z
+        25: ifeq          30
+        31: invokevirtual #460                // Method getShoulderEntityLeft:()Lnet/minecraft/nbt/CompoundTag;
+        34: invokevirtual #464                // Method net/minecraft/nbt/CompoundTag.isEmpty:()Z
+        37: ifeq          58
+        42: invokevirtual #393                // Method setShoulderEntityLeft:(Lnet/minecraft/nbt/CompoundTag;)V
+        47: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        50: invokevirtual #1174               // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        53: putfield      #1177               // Field timeEntitySatOnShoulder:J
+        59: invokevirtual #467                // Method getShoulderEntityRight:()Lnet/minecraft/nbt/CompoundTag;
+        62: invokevirtual #464                // Method net/minecraft/nbt/CompoundTag.isEmpty:()Z
+        65: ifeq          86
+        70: invokevirtual #399                // Method setShoulderEntityRight:(Lnet/minecraft/nbt/CompoundTag;)V
+        75: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        78: invokevirtual #1174               // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        81: putfield      #1177               // Field timeEntitySatOnShoulder:J
+  protected void removeEntitiesOnShoulder();
+         1: getfield      #1177               // Field timeEntitySatOnShoulder:J
+         4: ldc2_w        #1180               // long 20l
+         9: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+        12: invokevirtual #1174               // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        16: ifge          57
+        21: invokevirtual #460                // Method getShoulderEntityLeft:()Lnet/minecraft/nbt/CompoundTag;
+        24: invokevirtual #1182               // Method respawnEntityOnShoulder:(Lnet/minecraft/nbt/CompoundTag;)V
+        32: invokespecial #156                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+        35: invokevirtual #393                // Method setShoulderEntityLeft:(Lnet/minecraft/nbt/CompoundTag;)V
+        40: invokevirtual #467                // Method getShoulderEntityRight:()Lnet/minecraft/nbt/CompoundTag;
+        43: invokevirtual #1182               // Method respawnEntityOnShoulder:(Lnet/minecraft/nbt/CompoundTag;)V
+        51: invokespecial #156                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+        54: invokevirtual #399                // Method setShoulderEntityRight:(Lnet/minecraft/nbt/CompoundTag;)V
+  private void respawnEntityOnShoulder(net.minecraft.nbt.CompoundTag);
+         1: invokevirtual #431                // Method level:()Lnet/minecraft/server/level/ServerLevel;
+         9: ifeq          98
+        15: invokevirtual #464                // Method net/minecraft/nbt/CompoundTag.isEmpty:()Z
+        18: ifne          98
+        26: invokevirtual #1187               // Method problemPath:()Lnet/minecraft/util/ProblemReporter$PathElement;
+        29: getstatic     #560                // Field LOGGER:Lorg/slf4j/Logger;
+        32: invokespecial #1191               // Method net/minecraft/util/ProblemReporter$ScopedCollector."<init>":(Lnet/minecraft/util/ProblemReporter$PathElement;Lorg/slf4j/Logger;)V
+        42: invokevirtual #1196               // Method net/minecraft/util/ProblemReporter$ScopedCollector.forChild:(Lnet/minecraft/util/ProblemReporter$PathElement;)Lnet/minecraft/util/ProblemReporter;
+        46: invokevirtual #1200               // Method net/minecraft/server/level/ServerLevel.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+        50: invokestatic  #1204               // Method net/minecraft/world/level/storage/TagValueInput.create:(Lnet/minecraft/util/ProblemReporter;Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/storage/ValueInput;
+        54: getstatic     #513                // Field net/minecraft/world/entity/EntitySpawnReason.LOAD:Lnet/minecraft/world/entity/EntitySpawnReason;
+        57: invokestatic  #1210               // Method net/minecraft/world/entity/EntityType.create:(Lnet/minecraft/world/level/storage/ValueInput;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EntitySpawnReason;)Ljava/util/Optional;
+        67: invokevirtual #352                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        71: invokevirtual #1216               // Method net/minecraft/util/ProblemReporter$ScopedCollector.close:()V
+        80: invokevirtual #1216               // Method net/minecraft/util/ProblemReporter$ScopedCollector.close:()V
+        92: invokevirtual #1219               // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+  public net.minecraft.nbt.CompoundTag getShoulderEntityLeft();
+         1: getfield      #157                // Field shoulderEntityLeft:Lnet/minecraft/nbt/CompoundTag;
+  protected void setShoulderEntityLeft(net.minecraft.nbt.CompoundTag);
+         2: putfield      #157                // Field shoulderEntityLeft:Lnet/minecraft/nbt/CompoundTag;
+         7: invokestatic  #3144               // Method extractParrotVariant:(Lnet/minecraft/nbt/CompoundTag;)Ljava/util/Optional;
+        10: invokevirtual #3148               // Method setShoulderParrotLeft:(Ljava/util/Optional;)V
+  public net.minecraft.nbt.CompoundTag getShoulderEntityRight();
+         1: getfield      #161                // Field shoulderEntityRight:Lnet/minecraft/nbt/CompoundTag;
+  protected void setShoulderEntityRight(net.minecraft.nbt.CompoundTag);
+         2: putfield      #161                // Field shoulderEntityRight:Lnet/minecraft/nbt/CompoundTag;
+         7: invokestatic  #3144               // Method extractParrotVariant:(Lnet/minecraft/nbt/CompoundTag;)Ljava/util/Optional;
+        10: invokevirtual #3151               // Method setShoulderParrotRight:(Ljava/util/Optional;)V
+  public long registerAndUpdateEnderPearlTicket(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
+         1: invokevirtual #604                // Method net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.level:()Lnet/minecraft/world/level/Level;
+         9: ifeq          39
+        18: invokevirtual #3154               // Method net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl.chunkPosition:()Lnet/minecraft/world/level/ChunkPos;
+        24: invokevirtual #3155               // Method registerEnderPearl:(Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl;)V
+        28: invokevirtual #3159               // Method net/minecraft/server/level/ServerLevel.resetEmptyTime:()V
+        33: invokestatic  #631                // Method placeEnderPearlTicket:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ChunkPos;)J
+  public static long placeEnderPearlTicket(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos);
+         1: invokevirtual #781                // Method net/minecraft/server/level/ServerLevel.getChunkSource:()Lnet/minecraft/server/level/ServerChunkCache;
+         4: getstatic     #3162               // Field net/minecraft/server/level/TicketType.ENDER_PEARL:Lnet/minecraft/server/level/TicketType;
+  private void lambda$respawnEntityOnShoulder$1(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
+         4: ifeq          17
+        14: invokevirtual #3267               // Method net/minecraft/world/entity/TamableAnimal.setOwner:(Lnet/minecraft/world/entity/LivingEntity;)V
+        19: invokevirtual #1152               // Method getX:()D
+        23: invokevirtual #1153               // Method getY:()D
+        26: ldc2_w        #3270               // double 0.699999988079071d
+        31: invokevirtual #1154               // Method getZ:()D
+        34: invokevirtual #3272               // Method net/minecraft/world/entity/Entity.setPos:(DDD)V
+        39: invokevirtual #3275               // Method net/minecraft/server/level/ServerLevel.addWithUUID:(Lnet/minecraft/world/entity/Entity;)Z
+  private static java.lang.String lambda$respawnEntityOnShoulder$0();
+         0: ldc_w         #3279               // String .shoulder
+  private static net.minecraft.world.entity.Entity lambda$loadAndSpawnEnderPearl$0(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
+         2: invokevirtual #3275               // Method net/minecraft/server/level/ServerLevel.addWithUUID:(Lnet/minecraft/world/entity/Entity;)Z
+         5: ifne          10
+  private static net.minecraft.world.entity.Entity lambda$loadAndSpawnParentVehicle$0(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
+         2: invokevirtual #3275               // Method net/minecraft/server/level/ServerLevel.addWithUUID:(Lnet/minecraft/world/entity/Entity;)Z
+         5: ifne          10
+  private void lambda$readAdditionalSaveData$0(net.minecraft.stats.ServerRecipeBook$Packed);
+         1: getfield      #236                // Field recipeBook:Lnet/minecraft/stats/ServerRecipeBook;
+        11: invokevirtual #3282               // Method net/minecraft/stats/ServerRecipeBook.loadUntrusted:(Lnet/minecraft/stats/ServerRecipeBook$Packed;Ljava/util/function/Predicate;)V
+  private boolean lambda$readAdditionalSaveData$1(net.minecraft.resources.ResourceKey);
+         1: getfield      #195                // Field server:Lnet/minecraft/server/MinecraftServer;
+         4: invokevirtual #3209               // Method net/minecraft/server/MinecraftServer.getRecipeManager:()Lnet/minecraft/world/item/crafting/RecipeManager;
+         8: invokevirtual #3213               // Method net/minecraft/world/item/crafting/RecipeManager.byKey:(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;
+        11: invokevirtual #1588               // Method java/util/Optional.isPresent:()Z

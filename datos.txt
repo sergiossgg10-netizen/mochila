@@ -1,0 +1,191 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/wolf_spawn_egg"
+  }
+}{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_arrow"
+        },
+        "when": "arrow"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_firework"
+        },
+        "when": "rocket"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/crossbow"
+      },
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "entries": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_pulling_1"
+            },
+            "threshold": 0.58
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_pulling_2"
+            },
+            "threshold": 1.0
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_pulling_0"
+        },
+        "property": "minecraft:crossbow/pull"
+      },
+      "property": "minecraft:using_item"
+    },
+    "property": "minecraft:charge_type"
+  }
+}{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/wolf_spawn_egg"
+  }
+}{
+  "type": "minecraft:crafting_transmute",
+  "category": "misc",
+  "group": "shulker_box_dye",
+  "input": "#minecraft:shulker_boxes",
+  "material": "minecraft:blue_dye",
+  "result": {
+    "id": "minecraft:blue_shulker_box"
+  }
+}       48  1980-02-01 00:00   data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_jungle.json
+      918  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_boots_jungle.json
+      920  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_helmet_jungle.json
+      205  1980-02-01 00:00   data/minecraft/tags/item/parrot_food.json
+      391  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/grass_jungle.json
+      628  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/trees_jungle.json
+      931  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/5/emerald_chainmail_helmet_jungle.json
+      118  1980-02-01 00:00   data/minecraft/tags/block/parrots_spawnable_on.json
+      235  1980-02-01 00:00   data/minecraft/tags/item/wolf_food.json
+      929  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_chestplate_jungle.json
+      925  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_leggings_jungle.json
+      106  1980-02-01 00:00   data/minecraft/tags/worldgen/biome/is_jungle.json
+      421  1980-02-01 00:00   data/minecraft/worldgen/structure/ruined_portal_jungle.json
+      460  1980-02-01 00:00   data/minecraft/tags/item/dyes.json
+      491  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/trees_jungle.json
+      388  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/trees_sparse_jungle.json
+     4444  1980-02-01 00:00   data/minecraft/worldgen/biome/sparse_jungle.json
+      923  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/5/emerald_chainmail_boots_jungle.json
+     4750  1980-02-01 00:00   data/minecraft/worldgen/biome/jungle.json
+     1248  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/patch_grass_jungle.json
+     4757  1980-02-01 00:00   data/minecraft/worldgen/biome/bamboo_jungle.json
+       44  1980-02-01 00:00   data/minecraft/tags/item/parrot_poisonous_food.json
+      633  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/trees_sparse_jungle.json
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "misc",
+  "group": "shulker_box_dye",
+  "input": "#minecraft:shulker_boxes",
+  "material": "minecraft:blue_dye",
+  "result": {
+    "id": "minecraft:blue_shulker_box"
+  }
+}       48  1980-02-01 00:00   data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_jungle.json
+      918  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_boots_jungle.json
+      920  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_helmet_jungle.json
+      205  1980-02-01 00:00   data/minecraft/tags/item/parrot_food.json
+      391  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/grass_jungle.json
+      628  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/trees_jungle.json
+      931  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/5/emerald_chainmail_helmet_jungle.json
+      118  1980-02-01 00:00   data/minecraft/tags/block/parrots_spawnable_on.json
+      235  1980-02-01 00:00   data/minecraft/tags/item/wolf_food.json
+      929  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_chestplate_jungle.json
+      925  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/4/emerald_enchanted_chainmail_leggings_jungle.json
+      106  1980-02-01 00:00   data/minecraft/tags/worldgen/biome/is_jungle.json
+      421  1980-02-01 00:00   data/minecraft/worldgen/structure/ruined_portal_jungle.json
+      460  1980-02-01 00:00   data/minecraft/tags/item/dyes.json
+      491  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/trees_jungle.json
+      388  1980-02-01 00:00   data/minecraft/worldgen/configured_feature/trees_sparse_jungle.json
+     4444  1980-02-01 00:00   data/minecraft/worldgen/biome/sparse_jungle.json
+      923  1980-02-01 00:00   data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_trade/armorer/5/emerald_chainmail_boots_jungle.json
+     4750  1980-02-01 00:00   data/minecraft/worldgen/biome/jungle.json
+     1248  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/patch_grass_jungle.json
+     4757  1980-02-01 00:00   data/minecraft/worldgen/biome/bamboo_jungle.json
+       44  1980-02-01 00:00   data/minecraft/tags/item/parrot_poisonous_food.json
+      633  1980-02-01 00:00   data/minecraft/worldgen/placed_feature/trees_sparse_jungle.json
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/wolf_spawn_egg"
+  }
+}{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_arrow"
+        },
+        "when": "arrow"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_firework"
+        },
+        "when": "rocket"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/crossbow"
+      },
+      "on_true": {
+        "type": "minecraft:range_dispatch",
+        "entries": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_pulling_1"
+            },
+            "threshold": 0.58
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_pulling_2"
+            },
+            "threshold": 1.0
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow_pulling_0"
+        },
+        "property": "minecraft:crossbow/pull"
+      },
+      "property": "minecraft:using_item"
+    },
+    "property": "minecraft:charge_type"
+  }
+}{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/wolf_spawn_egg"
+  }
+}
