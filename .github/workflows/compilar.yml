@@ -1,20 +1,25 @@
-name: compilar
-on: [push, workflow_dispatch]
+name: firmas
+on: [push]
+permissions:
+  contents: write
 jobs:
-  compilar:
+  f:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - name: descomprimir si hace falta
-        run: if [ ! -f gradlew ]; then unzip -o *.zip -d .; fi
       - uses: actions/setup-java@v5
-        with:
-          java-version: '25'
-          distribution: 'microsoft'
-      - run: chmod +x ./gradlew && ./gradlew build --stacktrace
-      - name: quitar el de codigo fuente
-        run: rm -f build/libs/*-sources.jar
-      - uses: actions/upload-artifact@v7
-        with:
-          name: mochila-jar
-          path: build/libs/
+        with: { java-version: '25', distribution: 'microsoft' }
+      - run: chmod +x gradlew && ./gradlew compileClientJava 2>&1 | tail -5
+      - shell: bash
+        run: |
+          mkdir /tmp/o; find / -name "minecraft*26.1.2*.jar" 2>/dev/null | tee /tmp/o/jars.txt
+          CP=$(grep -v sources /tmp/o/jars.txt | tr '\n' ':')
+          W=net.minecraft.world.entity; G=$W.ai.goal; C=net.minecraft.client
+          for k in $W.TamableAnimal $W.animal.Animal $W.AgeableMob $W.animal.parrot.ShoulderRidingEntity $W.animal.ShoulderRidingEntity $W.animal.parrot.Parrot $W.animal.wolf.Wolf $W.Mob $W.SpawnPlacements $W.SpawnPlacementTypes $W.EntityType '$W.EntityType$Builder' $W.MobCategory $G.FollowOwnerGoal $G.TemptGoal $G.BreedGoal $G.FloatGoal $G.PanicGoal $W.TamableAnimal\$TamableAnimalPanicGoal $G.WaterAvoidingRandomStrollGoal $G.SitWhenOrderedToGoal $G.LandOnOwnersShoulderGoal $G.FollowParentGoal $G.LookAtPlayerGoal $G.RandomLookAroundGoal $W.player.Player net.minecraft.server.level.ServerPlayer $C.renderer.entity.layers.ParrotOnShoulderLayer $C.renderer.entity.layers.WolfCollarLayer $C.renderer.entity.state.AvatarRenderState $C.renderer.entity.state.LivingEntityRenderState $C.renderer.entity.state.EntityRenderState $C.renderer.entity.MobRenderer $C.renderer.entity.LivingEntityRenderer $C.renderer.entity.WolfRenderer $C.renderer.entity.EntityRendererProvider\$Context $C.model.EntityModel $C.model.geom.ModelPart $C.model.geom.PartPose $C.renderer.SubmitNodeCollector $C.renderer.OrderedSubmitNodeCollector $C.renderer.rendertype.RenderTypes net.minecraft.world.item.SpawnEggItem 'net.minecraft.world.item.Item$Properties' net.minecraft.world.item.DyeItem net.minecraft.world.item.DyeColor net.minecraft.world.item.crafting.TransmuteRecipe $W.Entity $W.LivingEntity net.minecraft.network.syncher.SynchedEntityData net.minecraft.core.component.DataComponents; do k=$(eval echo "'$k'" ); k=${k//\$W/$W}; echo "##### $k"; javap -protected -cp "$CP" "$k" 2>&1; done > /tmp/o/firmas.txt
+          javap -p -c -cp "$CP" net.minecraft.server.level.ServerPlayer | grep -iA45 "shoulder.*(.*);$" | grep -E "^  [a-z]|Method|Field|ldc|if" | head -150 > /tmp/o/hombro.txt
+          javap -p -c -cp "$CP" net.minecraft.client.renderer.entity.layers.WolfCollarLayer | grep -E "^  [a-z]|Method|Field|const" > /tmp/o/collar.txt
+          javap -p -c -cp "$CP" net.minecraft.world.entity.animal.wolf.Wolf | sed -n '/mobInteract/,/^$/p' | grep -E "Method|Field|if|const" > /tmp/o/wolf.txt
+          J=$(grep -v sources /tmp/o/jars.txt | head -20)
+          for j in $J; do unzip -p $j data/minecraft/recipe/blue_shulker_box.json assets/minecraft/items/wolf_spawn_egg.json assets/minecraft/models/item/wolf_spawn_egg.json assets/minecraft/items/crossbow.json 2>/dev/null; unzip -l $j 2>/dev/null | grep -E "tags/(item|block)/(parrot|wolf_food|dyes)|jungle.json"; done > /tmp/o/datos.txt
+          cp ~/.gradle/caches/**/x /dev/null 2>/dev/null; cd /tmp/o && git init -q -b firmas-res && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -qm x && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" firmas-res
