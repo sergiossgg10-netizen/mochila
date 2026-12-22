@@ -100,11 +100,12 @@ public class PruebaShader implements FabricClientGameTest {
             System.out.println("PRUEBA DATO no pude copiar el paquete: " + e);
         }
         context.getInput().resizeWindow(1280, 720);
-        context.runOnClient(c -> { c.options.renderDistance().set(10); c.options.hideGui = true; });
+        context.runOnClient(c -> { c.options.hideGui = true; });
         shaders(true);
 
         try (TestSingleplayerContext m = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("brote")).create()) {
             mundo = m;
+            context.runOnClient(c -> c.options.renderDistance().set(8));
             m.getClientLevel().waitForChunksRender();
             cmd("gamemode spectator @a");
             cmd("gamerule minecraft:advance_time false");

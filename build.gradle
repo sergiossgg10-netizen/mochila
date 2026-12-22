@@ -21,6 +21,12 @@ loom {
 	}
 }
 
+loom {
+	runs.configureEach {
+		vmArg "-Dfabric.addMods=${file('libs-prueba').absolutePath}"
+	}
+}
+
 fabricApi {
 	configureTests {
 		createSourceSet = true

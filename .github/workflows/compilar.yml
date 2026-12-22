@@ -22,7 +22,7 @@ jobs:
         run: |
           for p in sodium iris; do
             url=$(curl -s "https://api.modrinth.com/v2/project/$p/version?game_versions=%5B%2226.1.2%22%5D&loaders=%5B%22fabric%22%5D" | jq -r '[.[0].files[] | select(.primary)][0].url'); echo "$p $url"
-            for d in run build/run/clientGameTest run/clientGameTest; do mkdir -p $d/mods; curl -sL -o $d/mods/$p.jar "$url"; done
+            mkdir -p libs-prueba; curl -sL -o libs-prueba/$p.jar "$url"
           done
           for d in run build/run/clientGameTest run/clientGameTest; do mkdir -p $d/shaderpacks $d/config; cp -r shader $d/shaderpacks/Brote; printf 'enableShaders=true\nshaderPack=Brote\n' > $d/config/iris.properties; done
           (cd shader && zip -qr "../Brote Shaders.zip" shaders)
