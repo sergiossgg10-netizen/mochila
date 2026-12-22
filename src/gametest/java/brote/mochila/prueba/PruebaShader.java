@@ -53,13 +53,14 @@ public class PruebaShader implements FabricClientGameTest {
     }
 
     /** Pone al jugador sobre el suelo en el bioma pedido y devuelve dónde. */
-    private BlockPos ir(java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> bioma, float giro, float mirada) {
+    private BlockPos ir(java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> bioma, float giro, float mirada, boolean copas, String nombre) {
         BlockPos p = sv(j -> {
             ServerLevel l = (ServerLevel) j.level();
-            var r = l.findClosestBiome3d(bioma, j.blockPosition(), 4000, 32, 64);
+            var r = l.findClosestBiome3d(bioma, j.blockPosition(), 6400, 32, 64);
+            System.out.println("PRUEBA DATO bioma " + nombre + ": " + (r == null ? "no encontrado" : r.getFirst()));
             BlockPos b = r == null ? j.blockPosition() : r.getFirst();
             l.getChunk(b);
-            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.getX(), b.getZ());
+            int y = l.getHeight(copas ? Heightmap.Types.MOTION_BLOCKING : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.getX(), b.getZ());
             return new BlockPos(b.getX(), y, b.getZ());
         });
         cmd("tp @p " + (p.getX() + 0.5) + " " + (p.getY() + 1.6) + " " + (p.getZ() + 0.5) + " " + giro + " " + mirada);
@@ -114,42 +115,38 @@ public class PruebaShader implements FabricClientGameTest {
             shaders(true);
             ctx.waitTicks(500);
 
-            ir(b -> b.is(BiomeTags.IS_FOREST), -150, 8);
+            BlockPos p = ir(b -> b.is(BiomeTags.IS_FOREST), -150, 8, false, "bosque");
             foto("01_bosque_manana", 1200, -150, 8);
             foto("02_bosque_mediodia", 6000, -150, 8);
-            foto("03_bosque_mediodia_hierba", 6000, -150, 35);
+            foto("03_bosque_hierba", 6000, -150, 35);
             foto("04_bosque_atardecer", 12300, 90, 2);
-            cmd("setblock ~2 ~-2 ~3 minecraft:lantern");
-            cmd("setblock ~-2 ~-2 ~4 minecraft:campfire");
-            cmd("setblock ~0 ~-2 ~6 minecraft:torch");
-            foto("05_bosque_noche", 18000, 180, 20);
+            int x = p.getX(), y = p.getY(), z = p.getZ();
+            cmd("setblock " + x + " " + y + " " + (z + 4) + " minecraft:campfire");
+            cmd("setblock " + (x + 3) + " " + y + " " + (z + 6) + " minecraft:lantern");
+            cmd("setblock " + (x - 3) + " " + y + " " + (z + 5) + " minecraft:torch");
+            foto("05_bosque_noche", 18000, 0, 25);
             cmd("weather rain");
-            ctx.waitTicks(60);
+            ctx.waitTicks(80);
             foto("06_bosque_lluvia", 6000, -150, 8);
             cmd("weather clear");
-            ctx.waitTicks(60);
+            ctx.waitTicks(80);
+            // un estanque delante para ver el agua
+            cmd("fill " + (x - 7) + " " + (y - 3) + " " + (z + 3) + " " + (x + 7) + " " + (y - 1) + " " + (z + 18) + " minecraft:water");
+            cmd("fill " + (x - 7) + " " + y + " " + (z + 3) + " " + (x + 7) + " " + (y + 4) + " " + (z + 18) + " minecraft:air");
+            cmd("tp @p " + (x + 0.5) + " " + (y + 2.5) + " " + (z + 0.5) + " 0 28");
+            ctx.waitTicks(120);
+            foto("07_agua_mediodia", 6000, 0, 28);
+            foto("08_agua_atardecer", 12250, 0, 12);
+            cmd("tp @p " + (x + 0.5) + " " + (y - 1.5) + " " + (z + 9.5) + " 0 0");
+            foto("09_bajo_el_agua", 6000, 0, 0);
 
-            ir(b -> b.is(BiomeTags.IS_RIVER), 90, 25);
-            cmd("tp @p ~ ~2 ~");
-            foto("07_rio_mediodia", 6000, -60, 25);
-            foto("08_rio_atardecer", 12200, 90, 12);
-            cmd("tp @p ~ ~-3 ~");
-            foto("09_bajo_el_agua", 6000, 90, 0);
-            cmd("tp @p ~ ~3 ~");
-
-            ir(b -> b.is(BiomeTags.IS_JUNGLE), 30, 5);
-            foto("10_jungla", 5000, 30, 5);
-
-            // comparar con y sin shaders en el mismo sitio
-            ir(b -> b.is(BiomeTags.IS_FOREST), -150, 8);
-            cmd("time set 6000");
-            int con = fps(200);
-            context.takeScreenshot("11_con_shaders");
-            shaders(false);
-            ctx.waitTicks(500);
-            int sin = fps(200);
-            context.takeScreenshot("12_sin_shaders");
-            System.out.println("PRUEBA DATO fps en este servidor sin gráfica (no es un PC real): con " + con + ", sin " + sin);
+            ir(b -> b.is(BiomeTags.IS_JUNGLE), 30, 10, true, "jungla");
+            cmd("tp @p ~ ~4 ~");
+            foto("10_jungla", 5000, 30, 10);
+            ir(b -> b.is(BiomeTags.IS_JUNGLE), 30, 10, false, "jungla");
+            foto("11_jungla_dentro", 6000, 30, -5);
+            int fps = fps(200);
+            System.out.println("PRUEBA DATO fps en este servidor sin gráfica (no se parece a un PC real): " + fps);
         }
         System.out.println("PRUEBA FIN SHADER");
     }

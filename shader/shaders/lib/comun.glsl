@@ -16,7 +16,7 @@ vec3 luzDirecta() {
     return vec3(0.0);
 #else
     float e = elevSol();
-    vec3 sol = mix(vec3(1.0, 0.42, 0.16), vec3(1.0, 0.90, 0.76), smoothstep(0.02, 0.45, e)) * 3.0;
+    vec3 sol = mix(vec3(1.0, 0.42, 0.16), vec3(1.0, 0.90, 0.76), smoothstep(0.02, 0.45, e)) * 2.3;
     vec3 luna = vec3(0.32, 0.42, 0.68) * 0.32;
     vec3 c = e > 0.0 ? sol * smoothstep(0.0, 0.10, e) : luna * smoothstep(0.0, 0.10, -e);
     return c * (1.0 - 0.85 * rainStrength);
@@ -29,11 +29,11 @@ vec3 cielo(vec3 v) {       // v: dirección en espacio de vista, normalizada
 #else
     vec3 U = normalize(upPosition), S = normalize(sunPosition);
     float d = dia(), o = ocaso(), arriba = dot(v, U);
-    vec3 cenit = mix(vec3(0.006, 0.010, 0.026), vec3(0.11, 0.25, 0.62), d);
-    vec3 horiz = mix(vec3(0.020, 0.028, 0.055), vec3(0.50, 0.64, 0.86), d);
+    vec3 cenit = mix(vec3(0.006, 0.010, 0.026), vec3(0.055, 0.16, 0.50), d);
+    vec3 horiz = mix(vec3(0.020, 0.028, 0.055), vec3(0.34, 0.50, 0.78), d);
     float s = max(dot(v, S), 0.0);
     horiz = mix(horiz, vec3(1.0, 0.46, 0.20), o * (0.45 + 0.55 * s * s));
-    vec3 c = mix(cenit, horiz, pow(1.0 - clamp(arriba, 0.0, 1.0), 3.0));
+    vec3 c = mix(cenit, horiz, pow(1.0 - clamp(arriba, 0.0, 1.0), 4.0));
     if (arriba < 0.0) c = mix(horiz, horiz * 0.55, clamp(-arriba * 2.0, 0.0, 1.0));
     c += luzDirecta() * (pow(s, 6.0) * 0.16 * o + pow(s, 24.0) * 0.12);
     float g = dot(c, vec3(0.3, 0.55, 0.15));
@@ -48,7 +48,7 @@ vec3 ambiente() {
     return vec3(0.22, 0.18, 0.28);
 #else
     vec3 U = normalize(upPosition);
-    return (cielo(U) * 0.55 + cielo(normalize(U * 0.25 + normalize(sunPosition))) * 0.45) * 1.15 + vec3(0.010, 0.012, 0.022);
+    return (cielo(U) * 0.55 + cielo(normalize(U * 0.25 + normalize(sunPosition))) * 0.45) * 0.95 + vec3(0.010, 0.012, 0.022);
 #endif
 }
 
@@ -76,7 +76,7 @@ vec3 nieblar(vec3 color, vec3 posVista) {
         dens = 0.004 * NIEBLA;
 #else
         nc *= mix(0.25, 1.0, eyeBrightnessSmooth.y / 240.0);
-        dens = (0.0018 + 0.004 * ocaso() + 0.012 * rainStrength) * NIEBLA;
+        dens = (0.0008 + 0.0028 * ocaso() + 0.010 * rainStrength) * NIEBLA;
 #endif
     }
     float f = 1.0 - exp(-dist * dens);

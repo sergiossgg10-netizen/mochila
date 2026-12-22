@@ -7,7 +7,7 @@
 #define AGUA_REFLEJOS               // El agua refleja el cielo
 #define NIEBLA 1.0                  // [0.0 0.5 1.0 1.5 2.0]
 #define CALIDEZ 1.0                 // [0.0 0.5 1.0 1.5 2.0]
-#define SATURACION 1.08             // [0.9 1.0 1.08 1.15 1.25]
+#define SATURACION 1.12             // [0.9 1.0 1.12 1.2 1.3]
 #define EXPOSICION 1.0              // [0.7 0.85 1.0 1.15 1.3]
 #define VINETA 1.0                  // [0.0 0.5 1.0 1.5]
 const int shadowMapResolution = 1536;   // [1024 1536 2048 3072]
