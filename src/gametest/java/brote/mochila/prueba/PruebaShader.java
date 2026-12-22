@@ -101,7 +101,7 @@ public class PruebaShader implements FabricClientGameTest {
         }
         context.getInput().resizeWindow(1280, 720);
         context.runOnClient(c -> { c.options.hideGui = true; });
-        shaders(true);
+        shaders(false);
 
         try (TestSingleplayerContext m = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("brote")).create()) {
             mundo = m;
@@ -111,6 +111,8 @@ public class PruebaShader implements FabricClientGameTest {
             cmd("gamerule minecraft:advance_time false");
             cmd("gamerule minecraft:advance_weather false");
             cmd("weather clear");
+            shaders(true);
+            m.getClientLevel().waitForChunksRender();
 
             ir(b -> b.is(BiomeTags.IS_FOREST), -150, 8);
             foto("01_bosque_manana", 1200, -150, 8);
