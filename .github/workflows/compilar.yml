@@ -18,16 +18,27 @@ jobs:
           chmod +x ./gradlew; for i in 1 2 3 4; do ./gradlew compileJava > /tmp/i.log 2>&1 && break; grep -q '429' /tmp/i.log || break; sleep 45; done
           ./gradlew build -x runClientGameTest --stacktrace 2>&1 | tee compilar.log
         shell: bash
+      - name: preparar shaders
+        run: |
+          for p in sodium iris; do
+            url=$(curl -s "https://api.modrinth.com/v2/project/$p/version?game_versions=%5B%2226.1.2%22%5D&loaders=%5B%22fabric%22%5D" | jq -r '[.[0].files[] | select(.primary)][0].url'); echo "$p $url"
+            for d in run build/run/clientGameTest run/clientGameTest; do mkdir -p $d/mods; curl -sL -o $d/mods/$p.jar "$url"; done
+          done
+          for d in run build/run/clientGameTest run/clientGameTest; do mkdir -p $d/shaderpacks $d/config; cp -r shader $d/shaderpacks/Brote; printf 'enableShaders=true\nshaderPack=Brote\n' > $d/config/iris.properties; done
+          (cd shader && zip -qr "../Brote Shaders.zip" shaders)
+        shell: bash
       - name: probar en el juego
         if: always()
-        run: xvfb-run -a ./gradlew runClientGameTest 2>&1 | tee prueba.log
+        env:
+          BROTE_PACK: ${{ github.workspace }}/shader
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest 2>&1 | tee prueba.log
         shell: bash
-      - name: guardar resultado
+      - name: guardar resultado-shader
         if: always()
         run: |
-          mkdir -p /tmp/res && cp build/libs/*.jar compilar.log prueba.log /tmp/res/ || true
+          mkdir -p /tmp/res && cp "Brote Shaders.zip" compilar.log prueba.log /tmp/res/ || true
           find . -path '*screenshots*' -name '*.png' -exec cp {} /tmp/res/ \;
           find . -path '*crash-reports*' -name '*.txt' -exec cp {} /tmp/res/ \;
-          cd /tmp/res && git init -q -b resultado && git config user.name bot && git config user.email bot@users.noreply.github.com
+          cd /tmp/res && git init -q -b resultado-shader && git config user.name bot && git config user.email bot@users.noreply.github.com
           git add -A && git commit -qm "Resultado de ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" resultado
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" resultado-shader

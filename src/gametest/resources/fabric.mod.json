@@ -6,8 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "fabric-client-gametest": [
-      "brote.mochila.prueba.PruebaMono",
-      "brote.mochila.prueba.PruebaMochila"
+      "brote.mochila.prueba.PruebaShader"
     ]
   }
 }
