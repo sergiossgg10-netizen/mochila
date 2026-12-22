@@ -167,6 +167,7 @@ void main() {
 #else
         vec3 refl = ambiente() * lm.y * lm.y;
 #endif
+        if (isEyeInWater == 1) fr = 0.0;   // desde debajo no refleja el cielo
         c.rgb = mix(c.rgb, refl, fr * 0.9);
         c.a = mix(c.a, 1.0, fr);
         c.rgb += luzDirecta() * sm * pow(max(dot(R, normalize(shadowLightPosition)), 0.0), 140.0) * 2.0;
