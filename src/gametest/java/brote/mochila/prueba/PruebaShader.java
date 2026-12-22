@@ -63,7 +63,7 @@ public class PruebaShader implements FabricClientGameTest {
             return new BlockPos(b.getX(), y, b.getZ());
         });
         cmd("tp @p " + (p.getX() + 0.5) + " " + (p.getY() + 1.6) + " " + (p.getZ() + 0.5) + " " + giro + " " + mirada);
-        mundo.getClientLevel().waitForChunksRender(true, 4000);
+        ctx.waitTicks(500);
         ctx.waitTicks(20);
         return p;
     }
@@ -106,13 +106,13 @@ public class PruebaShader implements FabricClientGameTest {
         try (TestSingleplayerContext m = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("brote")).create()) {
             mundo = m;
             context.runOnClient(c -> c.options.renderDistance().set(6));
-            m.getClientLevel().waitForChunksRender(true, 4000);
+            ctx.waitTicks(500);
             cmd("gamemode spectator @a");
             cmd("gamerule minecraft:advance_time false");
             cmd("gamerule minecraft:advance_weather false");
             cmd("weather clear");
             shaders(true);
-            m.getClientLevel().waitForChunksRender(true, 4000);
+            ctx.waitTicks(500);
 
             ir(b -> b.is(BiomeTags.IS_FOREST), -150, 8);
             foto("01_bosque_manana", 1200, -150, 8);
@@ -146,7 +146,7 @@ public class PruebaShader implements FabricClientGameTest {
             int con = fps(200);
             context.takeScreenshot("11_con_shaders");
             shaders(false);
-            mundo.getClientLevel().waitForChunksRender(true, 4000);
+            ctx.waitTicks(500);
             int sin = fps(200);
             context.takeScreenshot("12_sin_shaders");
             System.out.println("PRUEBA DATO fps en este servidor sin gráfica (no es un PC real): con " + con + ", sin " + sin);
