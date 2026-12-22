@@ -15,7 +15,7 @@ jobs:
           cache: gradle
       - name: compilar
         run: |
-          chmod +x ./gradlew; for i in 1 2 3 4; do ./gradlew compileJava > /tmp/i.log 2>&1 && break; grep -q '429' /tmp/i.log || break; sleep 45; done
+          chmod +x ./gradlew; for i in 1 2 3 4; do ./gradlew compileJava > /tmp/i.log 2>&1 && break; grep -q '429' /tmp/i.log || break; sleep 60; done
           ./gradlew build -x runClientGameTest --stacktrace 2>&1 | tee compilar.log
         shell: bash
       - name: preparar shaders
