@@ -71,7 +71,7 @@ public class PruebaShader implements FabricClientGameTest {
 
     private void foto(String nombre, long hora, float giro, float mirada) {
         cmd("time set " + hora);
-        cmd("tp @p ~ ~ ~ " + giro + " " + mirada);
+        cmd("execute as @p at @s run tp @s ~ ~ ~ " + giro + " " + mirada);
         ctx.waitTicks(30);
         ctx.takeScreenshot(nombre);
     }
@@ -141,7 +141,8 @@ public class PruebaShader implements FabricClientGameTest {
             foto("09_bajo_el_agua", 6000, 0, 0);
 
             ir(b -> b.is(BiomeTags.IS_JUNGLE), 30, 10, true, "jungla");
-            cmd("tp @p ~ ~4 ~");
+            cmd("execute as @p at @s run tp @s ~ ~4 ~");
+            ctx.waitTicks(200);
             foto("10_jungla", 5000, 30, 10);
             ir(b -> b.is(BiomeTags.IS_JUNGLE), 30, 10, false, "jungla");
             foto("11_jungla_dentro", 6000, 30, -5);
